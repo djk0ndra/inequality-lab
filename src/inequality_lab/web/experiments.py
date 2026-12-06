@@ -37,7 +37,8 @@ def page():
 
 def _setup(choose):
     arms, allowed = None, None
-    replicates = st.number_input("Количество парных seeds", min_value=1, value=4, step=1)
+    replicates = st.number_input("Количество парных seeds", min_value=1, value=4, step=1,
+                                 help="Каждый seed используется для всех вариантов. Несколько пар позволяют увидеть вариативность разности.")
     if choose in DEMONSTRATIONS:
         arms = demo(choose)
         allowed = sorted({path for options in DEMONSTRATIONS[choose].values() for path in options})

@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from . import configure, dashboards, experiments, mathematics, workflow
+from . import configure, dashboards, experiments, mathematics, onboarding, workflow
 
 PAGES = {
     "Сценарий": (
@@ -31,7 +31,12 @@ def main():
     with st.sidebar:
         st.markdown("### Inequality Lab")
         st.caption("Агентная экономика · v0.2.0")
+        st.button(onboarding.START, key="tour_sidebar", on_click=onboarding.open_tour)
         confirmed = st.session_state.get("confirmed")
         if confirmed:
             st.caption(f"Подтверждённый сценарий {confirmed[1][:10]}")
+    if onboarding.render_tour():
+        return
+    if page is pages["configuration"]:
+        st.button(onboarding.START, key="tour_home", on_click=onboarding.open_tour)
     page.run()

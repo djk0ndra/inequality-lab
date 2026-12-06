@@ -276,7 +276,8 @@ def page():
         st.session_state["editor_source_key"] = source_key
         st.session_state["editor_source"] = {p: get_path(raw, p) for p in SPECIAL}
     saved_source = st.session_state["editor_source"]
-    mode = st.radio("Режим параметров", ("Basic", "Advanced", "Research"), horizontal=True)
+    mode = st.radio("Режим параметров", ("Basic", "Advanced", "Research"), horizontal=True,
+                    help="Basic — основные параметры. Advanced — полный набор. Research — обозначения, границы и ссылки на уравнения.")
     wanted = st.query_params.get("parameter")
     if wanted in PARAMETERS:
         st.info(f"{display_name(wanted)} · {parameter_hint(wanted)}")
@@ -361,8 +362,8 @@ def page():
     st.divider()
     st.subheader("Проверка и подтверждение")
     columns = st.columns([1, 1, 3])
-    preview = columns[0].button("Проверить и показать старт")
-    confirm = columns[1].button("Подтвердить конфигурацию", type="primary")
+    preview = columns[0].button("Проверить и показать старт", help="Проверяет черновик и показывает инициализированное общество без запуска прогонов.")
+    confirm = columns[1].button("Подтвердить конфигурацию", type="primary", help="Фиксирует текущий снимок. Запуск выполняется отдельно на странице «Симуляция».")
     if preview or confirm:
         try:
             config, result = checked(Scenario.model_validate(raw))

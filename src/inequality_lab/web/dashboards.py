@@ -10,6 +10,7 @@ import streamlit as st
 from ..analytics import lorenz
 from ..config import Scenario
 from ..research import fractional_shares, period_metrics, quantile_groups, transitions, wealth_bridge
+from .onboarding import TERMS
 from .common import chart, data_table, figure, format_value, heading, label_value, lines, month_window, selected_run
 
 WEALTH_NAMES = {"cash": "Деньги", "wealth": "Балансовое богатство",
@@ -31,7 +32,9 @@ def _prepared(title, caption):
 def _metrics(data, keys):
     columns = st.columns(len(keys))
     for col, (key, label, scale, suffix, decimals) in zip(columns, keys):
-        col.metric(label, format_value(data.get(key), scale, decimals, suffix), border=True)
+        term = TERMS.get(key) or (TERMS["gini"] if key.endswith("_gini") else None)
+        col.metric(label, format_value(data.get(key), scale, decimals, suffix), border=True,
+                   help=term[1] if term else None)
 
 
 def macro():

@@ -1,6 +1,7 @@
 """Application state, plotting and formatting shared by pages."""
 
 from copy import deepcopy
+from functools import cache
 
 import numpy as np
 import pandas as pd
@@ -8,7 +9,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from ..config import Scenario
-from ..model_spec import PARAMETERS
+from ..model_spec import PARAMETERS, equations_for, INDEX, paths_for
 from ..repository import listed, load
 
 PALETTE = ("#315D88", "#AB684A", "#43857F", "#786393", "#9A803B", "#657890")
@@ -156,10 +157,24 @@ def month_window(records, key):
     dates = [r["month"] for r in records]
     if len(dates) < 2:
         return records
-    low, high = st.select_slider("Период, месяцы", dates, value=(dates[0], dates[-1]), key=key)
+    low, high = st.select_slider("Период, месяцы", dates, value=(dates[0], dates[-1]), key=key,
+                                 help="Ограничивает отображаемый период выбранного прогона.")
     return [row for row in records if low <= row["month"] <= high]
 
 
+@cache
 def parameter_hint(path):
     p = PARAMETERS[path]
-    return f"{p['name']} · {p['unit']} · {p['domain']} · Default: {p['default']} · {p['rule']}"
+    ids = equations_for(path)
+    lines = [
+        p["name"],
+        f"Категория: {p['category']}. Единицы: {p['unit']}. "
+        f"Допустимые значения: {p['domain']}. По умолчанию: {p['default']}.",
+        f"Правило: {p['rule']}.",
+    ]
+    if ids:
+        lines.append("Уравнения: " + "; ".join(f"{i} · {INDEX[i].title}" for i in ids) + ".")
+        related = dict.fromkeys(k for i in ids for k in paths_for(INDEX[i]) if k != path)
+        if related:
+            lines.append("Связанные настройки в этих уравнениях: " + ", ".join(list(related)[:6]) + ".")
+    return "\n\n".join(lines)

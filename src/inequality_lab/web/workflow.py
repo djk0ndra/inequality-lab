@@ -6,6 +6,7 @@ from time import perf_counter
 import streamlit as st
 
 from .cloud import compute
+from .onboarding import user_guide
 
 from ..config import Scenario
 from ..repository import encode, save
@@ -38,7 +39,7 @@ def simulation():
         name = st.text_input("Название прогона", value="Контрольный прогон")
         st.caption("Запуск выполняется целиком. Прогресс обновляется после проверенных месяцев.")
         a, b = st.columns(2)
-        start = a.button("Запустить симуляцию", type="primary", disabled=digest != current_digest)
+        start = a.button("Запустить симуляцию", type="primary", disabled=digest != current_digest, help="Вычисляет прогон по подтверждённому снимку и сохраняет отдельный результат.")
         if b.button("Сбросить подтверждение"):
             st.session_state.pop("confirmed", None)
             st.rerun()
@@ -101,11 +102,15 @@ def simulation():
 
 def documentation():
     heading("Документация", "Архитектура, методология, бухгалтерия и воспроизводимость.")
-    page_link("mathematical-model", "Открыть математическую модель")
-    docs = {"Описание модели": "MODEL_SPECIFICATION.md", "Бухгалтерия": "ACCOUNTING.md",
-            "Допущения": "ASSUMPTIONS.md", "Параметры": "PARAMETERS.md", "Архитектура": "ARCHITECTURE.md",
-            "Проверки": "VALIDATION.md", "Дорожная карта": "ROADMAP.md"}
-    section = st.selectbox("Документ", list(docs))
-    content = (DOCS / docs[section]).read_text(encoding="utf-8")
-    st.markdown(content)
-    st.download_button("Скачать Markdown", content, file_name=docs[section], mime="text/markdown")
+    guide, technical = st.tabs(["Руководство пользователя", "Технические материалы"])
+    with guide:
+        user_guide()
+    with technical:
+        page_link("mathematical-model", "Открыть математическую модель")
+        docs = {"Описание модели": "MODEL_SPECIFICATION.md", "Бухгалтерия": "ACCOUNTING.md",
+                "Допущения": "ASSUMPTIONS.md", "Параметры": "PARAMETERS.md", "Архитектура": "ARCHITECTURE.md",
+                "Проверки": "VALIDATION.md", "Дорожная карта": "ROADMAP.md"}
+        section = st.selectbox("Документ", list(docs))
+        content = (DOCS / docs[section]).read_text(encoding="utf-8")
+        st.markdown(content)
+        st.download_button("Скачать Markdown", content, file_name=docs[section], mime="text/markdown")
