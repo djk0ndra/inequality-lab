@@ -1,0 +1,5 @@
+{
+  "{}": "3fffc6957f6968b6b80393e505eab9dd5bd66d44edfb8cc650121df05c20a2f6",
+  "{\"labor\": {\"retention\": 0.92, \"voluntary_search\": 0.17}, \"wage_timing\": \"after_shopping\"}": "54620cc6756fdfa7bcb378442896967d2eda3c65457c7e6b4178e61a7a7352d1",
+  "{\"firm_cash_share\": 0, \"population\": {\"target_gini\": 0.45}}": "acaae50b4ccd9291dcb1bfc0762f167f241311a2c6bb8bc8fe2d9319c7ba4ce4"
+}

@@ -1,0 +1,11 @@
+name: inequality-lab
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - numpy>=2,<3
+  - pydantic>=2,<3
+  - pytest>=8,<10
+  - streamlit>=1.67,<2
+  - plotly>=6,<7
+  - pandas>=2,<4

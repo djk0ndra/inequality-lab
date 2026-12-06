@@ -1,0 +1,20 @@
+[server]
+address = "127.0.0.1"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+font = "sans-serif"
+baseFontSize = 15
+showSidebarBorder = true
+borderColor = "#D7DFE8"
+showWidgetBorder = true
+baseRadius = "small"
+chartCategoricalColors = ["#315D88", "#B27352", "#43857F", "#7A6995", "#8D7A49", "#657890"]
+primaryColor = "#315D88"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6FA"
+textColor = "#202C3A"

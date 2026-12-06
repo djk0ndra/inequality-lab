@@ -1,0 +1,27 @@
+.DS_Store
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+.ipynb_checkpoints/
+runs/
+
+# Local run data, control archives and credentials
+/reference/
+*.zip
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local environments and build products
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.coverage
