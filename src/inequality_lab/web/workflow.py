@@ -5,6 +5,8 @@ from time import perf_counter
 
 import streamlit as st
 
+from .cloud import compute
+
 from ..config import Scenario
 from ..repository import encode, save
 from ..research import run_research
@@ -56,7 +58,8 @@ def simulation():
 
                 try:
                     start_time = perf_counter()
-                    data = run_research(config, update)
+                    with compute([config]):
+                        data = run_research(config, update)
                     data["compute_seconds"] = perf_counter() - start_time
                     meta = save("runs", name, data)
                 except (OSError, ValueError) as error:

@@ -7,6 +7,8 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from .cloud import compute
+
 from ..config import Behavior, Scenario, class_preset
 from ..model_spec import PARAMETERS, equations_for
 from ..repository import encode, listed, load_scenario, save_scenario
@@ -197,7 +199,8 @@ def _open(config):
 
 def checked(config):
     """Validate both schema and feasibility under the actual initial draws."""
-    return config, _open(config)
+    with compute([config]):
+        return config, _open(config)
 
 
 def _show_preview(record):

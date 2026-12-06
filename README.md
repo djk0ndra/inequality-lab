@@ -10,7 +10,7 @@ Russian-language interface supports fixed, heterogeneous ownership. See the
 Use the existing named Python 3.12 Conda environment. From this project directory:
 
 ~~~sh
-conda run --no-capture-output -n inequality-lab streamlit run app.py
+conda run --no-capture-output -n inequality-lab streamlit run app.py --server.address 127.0.0.1
 ~~~
 
 Open [Inequality Lab](http://127.0.0.1:8501). The server binds to the local
@@ -65,3 +65,17 @@ Keep the ZIP files in `reference/` locally. Attach
 for tag `v0.2.0` after publication approval. The archive includes its own
 file checksum manifest. Regression tests use checksums generated from the
 archived Phase 1B trajectories and verify the archive directly when available.
+
+## Streamlit Community Cloud
+
+Deploy from the private GitHub repository using `main` and `app.py`. Select
+Python 3.12 and set `INEQUALITY_LAB_CLOUD = "1"` in deployment secrets. The
+platform resolves the existing Conda declaration for Linux. Keep app visibility
+private unless public access has been approved.
+
+Each browser session has its own temporary store. Export results before
+closing the session. The cloud interface limits single runs to 2,000 households,
+40 firms, 120 months, 120,000 household-months and 30,000 household snapshot
+records. Limits also cover input dimensions, 12 runs and 450,000 household-months
+per experiment, one compute task at a time, and 30 saved records or 64 MiB
+per session. These limits do not affect local runs or economic rules.

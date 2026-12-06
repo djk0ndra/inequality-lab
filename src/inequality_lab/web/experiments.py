@@ -7,6 +7,8 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from .cloud import compute
+
 from ..model_spec import PARAMETERS
 from ..repository import encode, listed, load, load_scenario, save
 from ..research import DEMONSTRATIONS, demo, effects, sweep, validate_arms
@@ -87,9 +89,10 @@ def _setup(choose):
         progress = st.progress(0)
         try:
             reseed = (lambda seed: ownership_design(choose, seed)) if choose == COMPOSITION else None
-            result = sweep(arms, replicates, allowed,
-                           lambda n, total: progress.progress(n / total, text=f"Проверено прогонов: {n} / {total}"),
-                           reseed_design=reseed)
+            with compute(list(arms.values()), replicates):
+                result = sweep(arms, replicates, allowed,
+                               lambda n, total: progress.progress(n / total, text=f"Проверено прогонов: {n} / {total}"),
+                               reseed_design=reseed)
             meta = save("experiments", name, result)
         except (ValueError, OSError) as error:
             st.error(str(error))

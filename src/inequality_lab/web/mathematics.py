@@ -6,6 +6,8 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from .cloud import compute
+
 from ..config import Scenario
 from ..explorer import PROBES, evaluate
 from ..model_export import export_model
@@ -123,8 +125,9 @@ def _explore(config):
     try:
         xs = np.linspace(0, limit, 160)
         x = np.r_[xs, point]
-        control = evaluate(code, config, x, context, firm, household=household) if comparable else None
-        user = evaluate(code, trial, x, context, firm, household=household)
+        with compute([config, trial]):
+            control = evaluate(code, config, x, context, firm, household=household) if comparable else None
+            user = evaluate(code, trial, x, context, firm, household=household)
     except ValueError as error:
         st.error(str(error))
         return

@@ -1,5 +1,6 @@
 """Local immutable files for saved scenarios, experiments and runs."""
 
+from contextvars import ContextVar
 import gzip
 import json
 import os
@@ -15,7 +16,12 @@ KINDS = ("scenarios", "runs", "experiments")
 VALID_ID = re.compile(r"[0-9a-f]{32}\Z")
 
 
+session_directory = ContextVar("session_directory", default=None)
+
+
 def data_directory():
+    if (directory := session_directory.get()) is not None:
+        return directory
     custom = os.environ.get("INEQUALITY_LAB_DATA")
     return Path(custom).expanduser() if custom else Path(__file__).resolve().parents[2] / "runs" / "research"
 
@@ -41,6 +47,10 @@ def save(kind, name, payload):
             json.dump(meta, stream, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
             stream.write("\n")
             json.dump(payload, stream, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        if session_directory.get() is not None:
+            files = list(data_directory().glob("*/*.json.gz"))
+            if len(files) >= 30 or sum(f.stat().st_size for f in files) + temporary.stat().st_size > 64 * 1024**2:
+                raise ValueError("Хранилище сессии заполнено. Скачайте результаты и откройте новую сессию.")
         os.link(temporary, target)
     finally:
         temporary.unlink()
